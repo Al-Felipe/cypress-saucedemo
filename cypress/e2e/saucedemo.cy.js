@@ -8,7 +8,9 @@ describe("Sauce demo - Smoke tests", () => {
     cy.getByDataTest("password").type("123456");
     cy.getByDataTest("login-button").click();
 
-    cy.getByDataTest("error").should("be.visible").and("contains.text", "Username and password do not match");
+    cy.getByDataTest("error")
+      .should("be.visible")
+      .and("contains.text", "Username and password do not match");
   });
 
   it("nao permite acesso a página protegida sem login", () => {
@@ -60,6 +62,25 @@ describe("Sauce demo - Smoke tests", () => {
     cy.getByDataTest("shopping-cart-badge")
       .should("be.visible")
       .and("contain.text", 2);
+  });
+
+  it("deve finalizar compra de jaqueta exibindo mensagem de confirmação", () => {
+    cy.login();
+    cy.getByDataTest("add-to-cart-sauce-labs-fleece-jacket").click();
+    cy.getByDataTest("shopping-cart-link").click();
+    cy.getByDataTest("checkout").click();
+
+    cy.getByDataTest("firstName").type("John");
+    cy.getByDataTest("lastName").type("Doe");
+    cy.getByDataTest("postalCode").type("321");
+    cy.getByDataTest("continue").click();
+
+    cy.getByDataTest("finish").click();
+
+    cy.getByDataTest("pony-express").should("be.visible");
+    cy.getByDataTest("complete-header")
+      .should("be.visible")
+      .and("contains.text", "Thank you for your order!");
   });
 
   it("remove um produto do carrinho e atualiza quantidade", () => {
