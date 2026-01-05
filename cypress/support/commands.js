@@ -32,3 +32,7 @@ Cypress.Commands.add("login", () => {
 
   cy.location("pathname").should("eq", "/inventory.html");
 });
+
+Cypress.Commands.add("getByDataTest", (el) => {
+  cy.get(`[data-test="${el}"]`);
+});
